@@ -1,41 +1,67 @@
-# SAE 2.02 Exploration Algorithmique d'un problème
+# SAE 2.02 — Graphes de dépendances
 
-## Thème : Graphes de dépendances (2026)
+## Équipe — TP 109
 
-### Équipe de projet
-* **Amira KARMADI** (Groupe 109)
-* **Nathan FIVEL** (Groupe 109)
-* **Tiago JOAQUIM** (Groupe 109)
+| Nom           | Rôle                                                     |
+| ------------- | -------------------------------------------------------- |
+| Amira Karmadi | Implémentation des classes principales + logique globale |
+| Nathan Fivel  | Diagramme UML + mise en place des tests JUnit            |
+| Tiago Joaquim | Rédaction du README + interface `Graphe`                 |
 
-> **Note importante :** En raison de problèmes techniques avec son compte GitHub, certains commits identifiés au nom de **Tiago JOAQUIM** ont été réalisés par **Amira KARMADI**.
+> *Note : certains commits associés à Tiago ont été réalisés depuis un autre compte à cause d’un problème technique GitHub.*
 
 ---
 
-## Synthèse du Sprint 1 : Représentation des graphes
+## Sprint 1 — Représentation des graphes
 
-L'objectif de ce premier sprint était de mettre en place les structures de données fondamentales pour représenter des graphes orientés et étiquetés, permettant de modéliser des dépendances entre entités (paquetages, classes, interfaces).
+L’objectif de ce premier sprint était de mettre en place des structures permettant de représenter un **graphe orienté et étiqueté**, utilisé ici pour modéliser des dépendances entre classes ou paquetages.
 
-### Fonctionnalités implémentées
+---
 
-1. **Interface `Graphe`** :
-   - Définit les méthodes essentielles : `ajouterSommet`, `ajouterArete`, `contientSommet` et `getVoisins`.
+## Ce qu’on a implémenté
 
-2. **Représentation par Liste d'Adjacence (`GrapheListe`)** :
-   - Utilise une `Map<String, List<Arete>>`.
-   - Efficace en termes d'espace pour les graphes peu denses.
+* Une interface `Graphe` définissant les méthodes communes
+* `GrapheListe` : représentation par **liste d’adjacence** (`HashMap`)
+* `GrapheMatrice` : représentation par **matrice d’adjacence** (`String[][]`)
+* Une classe `Arete` représentant une arête avec :
 
-3. **Représentation par Matrice d'Adjacence (`GrapheMatrice`)** :
-   - Utilise un tableau à deux dimensions `String[][]` pour stocker les étiquettes.
-   - Accès rapide en $O(1)$ pour vérifier l'existence d'une arête.
-   - Gère une taille maximale définie à la construction.
+  * une destination
+  * un label optionnel (`"create"`, `"use"`, etc.)
+* Des tests JUnit pour valider le comportement
 
-4. **Tests Unitaires (JUnit 5)** :
-   - Deux classes de tests (`GrapheListeTest` et `GrapheMatriceTest`) vérifiant le comportement de chaque méthode.
-   - Validation de la création automatique des sommets lors de l'ajout d'une arête.
-   - Vérification de l'orientation des arêtes et de la gestion des étiquettes (labels).
+---
 
-### Structure du projet
-Le projet suit désormais la structure standard Maven :
-- `src/main/java/Graphe` : Classes d'implémentation du graphe.
-- `src/test/java/Tests` : Classes de tests JUnit.
-- `pom.xml` : Configuration des dépendances et du build.
+## Tests
+
+Les tests couvrent notamment :
+
+* L’ajout de sommets et d’arêtes
+* Le respect de l’orientation (A → B ≠ B → A)
+* La récupération des labels
+* La gestion des arêtes sans label (`null`)
+* Les erreurs (sommets inexistants, taille max atteinte pour la matrice)
+
+---
+
+## Difficultés rencontrées
+
+La principale difficulté a été la gestion des **prédécesseurs** d’un sommet.
+
+En effet :
+
+* Dans une **liste d’adjacence**, seules les arêtes sortantes sont stockées
+* Dans une **matrice**, il faut parcourir une colonne entière
+
+Dans les deux cas, cela oblige à parcourir tout le graphe pour retrouver les sommets entrants, ce qui n’est pas optimal.
+
+---
+
+## Ce dont on est fiers
+
+On est particulièrement satisfaits de l’utilisation de l’**interface `Graphe`**, qui permet de manipuler les deux implémentations de manière interchangeable.
+
+Cela rend le code :
+
+* plus propre
+* plus modulable
+* prêt pour les prochains sprints
