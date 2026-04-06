@@ -8,7 +8,7 @@
 | Nathan Fivel  | Diagramme UML + mise en place des tests JUnit            |
 | Tiago Joaquim | Rédaction du README + interface `Graphe`                 |
 
-> *Note : certains commits associés à Tiago ont été réalisés depuis un autre compte à cause d’un problème technique GitHub.*
+> *Note : certains commits associés à Tiago ont été réalisés par Amira à cause d’un problème technique GitHub.*
 
 ---
 
