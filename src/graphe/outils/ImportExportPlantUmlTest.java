@@ -1,5 +1,6 @@
 package graphe.outils;
 
+import graphe.impl.Graphe;
 import graphe.modele.IGraphe;
 import org.junit.jupiter.api.Test;
 import graphe.modele.*;

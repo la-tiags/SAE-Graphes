@@ -1,5 +1,6 @@
 package graphe.outils;
 
+import graphe.impl.Graphe;
 import graphe.modele.IGraphe;
 import graphe.modele.IEntite;
 import graphe.modele.NatureRelation;
