@@ -12,7 +12,7 @@
 
 ---
 
-## Sprint 1 - Représentation des graphes
+## Sprint 1 : Représentation des graphes
 
 L’objectif de ce premier sprint était de mettre en place des structures permettant de représenter un **graphe orienté et étiqueté**, utilisé ici pour modéliser des dépendances entre classes ou paquetages.
 
@@ -68,7 +68,7 @@ Cela rend le code :
 
 ---
 
-## Sprint Final — Graphes de dépendances
+## Sprint Final : Graphes de dépendances
 
 ### Ce qu'on a fait
 
@@ -79,13 +79,13 @@ La majorité des fichiers de ce sprint ont été fournis par l'enseignant (`Impo
 
 ### Difficultés rencontrées
 
-La première difficulté a été la **prise en main du projet fourni** — comprendre le rôle de chaque fichier et comment ils s'articulent entre eux n'était pas immédiat, d'autant que la majorité du code était déjà écrit.
+La première difficulté a été la **prise en main du projet fourni** : comprendre le rôle de chaque fichier et comment ils s'articulent entre eux n'était pas immédiat, d'autant que la majorité du code était déjà écrit.
 
 Côté **organisation Git**, on a rencontré des conflits lors des pushs qui ont nécessité un `push forced` pour les résoudre.
 
-Pour `Graphe.java`, la difficulté principale était l'utilisation de `HashSet` à la place d'`ArrayList`. En utilisant une `ArrayList` au départ, on obtenait des doublons dans les entités car `ArrayList` n'empêche pas les éléments répétés. Il a aussi fallu penser à stocker les relations dans les **deux sens** (sortantes et entrantes) pour pouvoir répondre efficacement aux deux types de questions, et retourner des vues **non modifiables** avec `Collections.unmodifiableSet` — ce que les tests vérifient explicitement.
+Pour `Graphe.java`, la difficulté principale était l'utilisation de `HashSet` à la place d'`ArrayList`. En utilisant une `ArrayList` au départ, on obtenait des doublons dans les entités car `ArrayList` n'empêche pas les éléments répétés. Il a aussi fallu penser à stocker les relations dans les **deux sens** (sortantes et entrantes) pour pouvoir répondre efficacement aux deux types de questions, et retourner des vues **non modifiables** avec `Collections.unmodifiableSet`; ce que les tests vérifient explicitement.
 
-Pour `AlgorithmesGraphe.java`, la logique de `dependantsElargis` nécessitait une méthode privée auxiliaire `remonterParContenance` pour gérer la récursion — continuer à remonter si le contenant est un type, s'arrêter dès qu'on atteint un paquetage.
+Pour `AlgorithmesGraphe.java`, la logique de `dependantsElargis` nécessitait une méthode privée auxiliaire `remonterParContenance` pour gérer la récursion;  continuer à remonter si le contenant est un type, s'arrêter dès qu'on atteint un paquetage.
 
 
 ### Ce dont on est fiers
