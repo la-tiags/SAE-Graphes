@@ -68,6 +68,32 @@ Cela rend le code :
 
 ---
 
+## Sprint Final — Graphes de dépendances
+
+### Ce qu'on a fait
+
+La majorité des fichiers de ce sprint ont été fournis par l'enseignant (`ImporteurPlantUml`, `ExportPlantUml`, `AbstractIGrapheTest`, `AbstractAlgorithmesGrapheTest`, etc.). Notre travail a consisté à implémenter les deux fichiers manquants qui constituent le cœur du projet :
+
+- `Graphe.java` : implémentation de l'interface `IGraphe`. Les sommets sont des `IEntite` (classes, interfaces, paquetages) et les relations ont une nature (`CONTIENT`, `CREE`, `DEPEND_DE`, `SOUS_TYPE_DE`, `AGREGE`)
+- `AlgorithmesGraphe.java` : deux algorithmes permettant de répondre à des questions sur le graphe — qui dépend directement d'une entité, et qui en dépend en remontant jusqu'au premier paquetage englobant
+
+### Difficultés rencontrées
+
+La première difficulté a été la **prise en main du projet fourni** — comprendre le rôle de chaque fichier et comment ils s'articulent entre eux n'était pas immédiat, d'autant que la majorité du code était déjà écrit.
+
+Côté **organisation Git**, on a rencontré des conflits lors des pushs qui ont nécessité un `push forced` pour les résoudre.
+
+Pour `Graphe.java`, la difficulté principale était l'utilisation de `HashSet` à la place d'`ArrayList`. En utilisant une `ArrayList` au départ, on obtenait des doublons dans les entités car `ArrayList` n'empêche pas les éléments répétés. Il a aussi fallu penser à stocker les relations dans les **deux sens** (sortantes et entrantes) pour pouvoir répondre efficacement aux deux types de questions, et retourner des vues **non modifiables** avec `Collections.unmodifiableSet` — ce que les tests vérifient explicitement.
+
+Pour `AlgorithmesGraphe.java`, la logique de `dependantsElargis` nécessitait une méthode privée auxiliaire `remonterParContenance` pour gérer la récursion — continuer à remonter si le contenant est un type, s'arrêter dès qu'on atteint un paquetage.
+
+
+### Ce dont on est fiers
+
+D'avoir compris comment s'articule l'ensemble du projet : comment `ImporteurPlantUml` construit le graphe depuis un fichier `.puml`, comment l'interface `IGraphe` rend les algorithmes génériques, et comment tout s'emboîte pour répondre à de vraies questions sur un diagramme d'architecture Java.
+
+---
+
 ## Arborescence
 
 ![Arborescence](./github/images/arborescence.png)
