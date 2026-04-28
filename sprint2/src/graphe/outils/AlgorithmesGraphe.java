@@ -55,6 +55,11 @@ public final class AlgorithmesGraphe {
      */
     private static void remonterParContenance(IGraphe graphe, IEntite entite, Set<IEntite> resultat) {
         //on cherche qui contient cette entité
+        // Si l'entité courante est déjà un package, on ne cherche pas ses parents
+        if (!entite.estType()) {
+            return;
+        }
+
         for (RelationEntrante re : graphe.relationsEntrantes(entite)) {
             if (re.nature() == NatureRelation.CONTIENT) {
                 IEntite contenant = re.source();
@@ -62,6 +67,9 @@ public final class AlgorithmesGraphe {
 
                 // Si c'est un type (classe/interface) on continue à remonter
                 // Si c'est un paquetage on s'arrête (on ne remonte pas plus haut)
+                // On continue de remonter si et seulement si ce qu'on vient de trouver
+                // est encore un type (classeouinterface)
+                // Si c'est un package, on s'arrête après l'avoir ajouté
                 if (contenant.estType()) {
                     remonterParContenance(graphe, contenant, resultat);
                 }
