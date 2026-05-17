@@ -93,11 +93,7 @@ Côté **organisation Git**, on a rencontré des conflits lors des pushs qui ont
 
 Pour `Graphe.java`, la difficulté principale était l'utilisation de `HashSet` à la place d'`ArrayList`. En utilisant une `ArrayList` au départ, on obtenait des doublons dans les entités car `ArrayList` n'empêche pas les éléments répétés. Il a aussi fallu penser à stocker les relations dans les **deux sens** (sortantes et entrantes) pour pouvoir répondre efficacement aux deux types de questions, et retourner des vues **non modifiables** avec `Collections.unmodifiableSet` — ce que les tests vérifient explicitement.
 
-<<<<<<< HEAD
-Pour `AlgorithmesGraphe.java`, la logique de `dependantsElargis` nécessitait une méthode privée auxiliaire `remonterParContenance` pour gérer la récursion, continuer à remonter si le contenant est un type, s'arrêter dès qu'on atteint un paquetage.
-=======
 Pour `AlgorithmesGraphe.java`, la logique de `dependantsElargis` nécessitait une méthode privée auxiliaire `remonterParContenance` pour gérer la récursion;  continuer à remonter si le contenant est un type, s'arrêter dès qu'on atteint un paquetage.
->>>>>>> 283432de99d22f2a22985bec3fe537f7aaba56b8
 
 
 ### Ce dont on est fiers
@@ -111,8 +107,6 @@ D'avoir compris comment s'articule l'ensemble du projet : comment `ImporteurPlan
 ![Arborescence](./github/images/arborescence.png)
 
 Les dossiers inutiles tels que les fichiers de l'IDE n'ont pas été étendu.
-
----
 
 ## Diagramme UML
 
