@@ -10,6 +10,13 @@
 
 > *Note : certains commits associés à Tiago ont été réalisés par Amira à cause d’un problème technique GitHub.*
 
+## Ce qui marche
+- Sprint 1 : GrapheListe et GrapheMatrice passent tous leurs tests JUnit
+- Sprint Final : Graphe.java passe tous les tests de AbstractIGrapheTest
+- Sprint Final : AlgorithmesGraphe passe tous les tests de AbstractAlgorithmesGrapheTest
+
+## Ce qui ne marche pas
+- Rien à signaler
 ---
 
 ## Sprint 1 - Représentation des graphes
